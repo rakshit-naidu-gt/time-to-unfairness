@@ -1,0 +1,1047 @@
+{
+ "source": "https://api.census.gov/data/{year}/acs/acs1/pums/variables/{var}.json",
+ "files": {
+  "2014": {
+   "OCCP": {
+    "http_status": 200,
+    "codes": 480,
+    "sha256": "cd0aedb774f16c0630e0932354ff07137db64a9a7065dcbef25a54f2dd52d734"
+   },
+   "POBP": {
+    "http_status": 200,
+    "codes": 215,
+    "sha256": "b9d1477f4ee7bcbeca292dac5805b9026d899708393bfef4813e7c416e795967"
+   },
+   "RAC1P": {
+    "http_status": 200,
+    "codes": 9,
+    "sha256": "4025e02f1c25c7492b47f7c81e829d1e2dcc5c74d8339b203b5b5cff479359a9"
+   },
+   "HISP": {
+    "http_status": 200,
+    "codes": 24,
+    "sha256": "879288c04403edd66f88cb4d7a606e0dbbd7489fe3fc78974954c1e73569dd1b"
+   },
+   "SEX": {
+    "http_status": 200,
+    "codes": 2,
+    "sha256": "d6676dc2624100e412b7e12044630b1cbecd40810b71f1e75d22be92b440eb37"
+   },
+   "RELP": {
+    "http_status": 200,
+    "codes": 18,
+    "sha256": "873e6b0da5122be8663208a72897860c601c3c271d4461d7344c3c2d9e217654"
+   },
+   "RELSHIPP": {
+    "http_status": 404
+   },
+   "COW": {
+    "http_status": 200,
+    "codes": 10,
+    "sha256": "5a5f537f455347fc3ffc615ad0925462adfee9de652e006cc47713f66d21c4c7"
+   },
+   "MAR": {
+    "http_status": 200,
+    "codes": 5,
+    "sha256": "2374c7c510a6c4d74be491ec3d587d834b2d5043983d06aa41dc7d6b95d63da2"
+   },
+   "SCHL": {
+    "http_status": 200,
+    "codes": 25,
+    "sha256": "a76795bf9e33603599892f13c2deef53fb45e9346676325577cfe77ddfcfefc8"
+   },
+   "PINCP": {
+    "http_status": 200,
+    "codes": 4,
+    "sha256": "818b3cf02a7af1f0c34533ab5df2b185fda113eb309ebf923f2971869e9f878a"
+   },
+   "ADJINC": {
+    "http_status": 200,
+    "codes": 1,
+    "sha256": "5ef50c97ff549fab3614d14e31b0322ee4b6059f02b11665aaaf98e50ab8e958"
+   },
+   "PWGTP": {
+    "http_status": 200,
+    "codes": 0,
+    "sha256": "7cc5f4eeedce5d571b1d75df054a8f39132235cd9518b06e3788b43ed5d91209"
+   }
+  },
+  "2015": {
+   "OCCP": {
+    "http_status": 200,
+    "codes": 480,
+    "sha256": "cd0aedb774f16c0630e0932354ff07137db64a9a7065dcbef25a54f2dd52d734"
+   },
+   "POBP": {
+    "http_status": 200,
+    "codes": 215,
+    "sha256": "b9d1477f4ee7bcbeca292dac5805b9026d899708393bfef4813e7c416e795967"
+   },
+   "RAC1P": {
+    "http_status": 200,
+    "codes": 9,
+    "sha256": "4025e02f1c25c7492b47f7c81e829d1e2dcc5c74d8339b203b5b5cff479359a9"
+   },
+   "HISP": {
+    "http_status": 200,
+    "codes": 24,
+    "sha256": "879288c04403edd66f88cb4d7a606e0dbbd7489fe3fc78974954c1e73569dd1b"
+   },
+   "SEX": {
+    "http_status": 200,
+    "codes": 2,
+    "sha256": "d6676dc2624100e412b7e12044630b1cbecd40810b71f1e75d22be92b440eb37"
+   },
+   "RELP": {
+    "http_status": 200,
+    "codes": 18,
+    "sha256": "873e6b0da5122be8663208a72897860c601c3c271d4461d7344c3c2d9e217654"
+   },
+   "RELSHIPP": {
+    "http_status": 404
+   },
+   "COW": {
+    "http_status": 200,
+    "codes": 10,
+    "sha256": "5a5f537f455347fc3ffc615ad0925462adfee9de652e006cc47713f66d21c4c7"
+   },
+   "MAR": {
+    "http_status": 200,
+    "codes": 5,
+    "sha256": "2374c7c510a6c4d74be491ec3d587d834b2d5043983d06aa41dc7d6b95d63da2"
+   },
+   "SCHL": {
+    "http_status": 200,
+    "codes": 25,
+    "sha256": "a76795bf9e33603599892f13c2deef53fb45e9346676325577cfe77ddfcfefc8"
+   },
+   "PINCP": {
+    "http_status": 200,
+    "codes": 4,
+    "sha256": "818b3cf02a7af1f0c34533ab5df2b185fda113eb309ebf923f2971869e9f878a"
+   },
+   "ADJINC": {
+    "http_status": 200,
+    "codes": 1,
+    "sha256": "4c3fce5c12ee55437fadfc60d1a6d8260bf26f42cdd6a6f43238224cf7314175"
+   },
+   "PWGTP": {
+    "http_status": 200,
+    "codes": 0,
+    "sha256": "7cc5f4eeedce5d571b1d75df054a8f39132235cd9518b06e3788b43ed5d91209"
+   }
+  },
+  "2016": {
+   "OCCP": {
+    "http_status": 200,
+    "codes": 480,
+    "sha256": "cd0aedb774f16c0630e0932354ff07137db64a9a7065dcbef25a54f2dd52d734"
+   },
+   "POBP": {
+    "http_status": 200,
+    "codes": 215,
+    "sha256": "b9d1477f4ee7bcbeca292dac5805b9026d899708393bfef4813e7c416e795967"
+   },
+   "RAC1P": {
+    "http_status": 200,
+    "codes": 9,
+    "sha256": "4025e02f1c25c7492b47f7c81e829d1e2dcc5c74d8339b203b5b5cff479359a9"
+   },
+   "HISP": {
+    "http_status": 200,
+    "codes": 24,
+    "sha256": "879288c04403edd66f88cb4d7a606e0dbbd7489fe3fc78974954c1e73569dd1b"
+   },
+   "SEX": {
+    "http_status": 200,
+    "codes": 2,
+    "sha256": "d6676dc2624100e412b7e12044630b1cbecd40810b71f1e75d22be92b440eb37"
+   },
+   "RELP": {
+    "http_status": 200,
+    "codes": 18,
+    "sha256": "873e6b0da5122be8663208a72897860c601c3c271d4461d7344c3c2d9e217654"
+   },
+   "RELSHIPP": {
+    "http_status": 404
+   },
+   "COW": {
+    "http_status": 200,
+    "codes": 10,
+    "sha256": "5a5f537f455347fc3ffc615ad0925462adfee9de652e006cc47713f66d21c4c7"
+   },
+   "MAR": {
+    "http_status": 200,
+    "codes": 5,
+    "sha256": "2374c7c510a6c4d74be491ec3d587d834b2d5043983d06aa41dc7d6b95d63da2"
+   },
+   "SCHL": {
+    "http_status": 200,
+    "codes": 25,
+    "sha256": "a76795bf9e33603599892f13c2deef53fb45e9346676325577cfe77ddfcfefc8"
+   },
+   "PINCP": {
+    "http_status": 200,
+    "codes": 4,
+    "sha256": "818b3cf02a7af1f0c34533ab5df2b185fda113eb309ebf923f2971869e9f878a"
+   },
+   "ADJINC": {
+    "http_status": 200,
+    "codes": 1,
+    "sha256": "1e2d6da001cce86abc7835914f3612654ff1d7526c41314297f3935b0c541f4b"
+   },
+   "PWGTP": {
+    "http_status": 200,
+    "codes": 0,
+    "sha256": "7cc5f4eeedce5d571b1d75df054a8f39132235cd9518b06e3788b43ed5d91209"
+   }
+  },
+  "2017": {
+   "OCCP": {
+    "http_status": 200,
+    "codes": 480,
+    "sha256": "cd0aedb774f16c0630e0932354ff07137db64a9a7065dcbef25a54f2dd52d734"
+   },
+   "POBP": {
+    "http_status": 200,
+    "codes": 224,
+    "sha256": "308c8b1ca5b93e4c9735ca0801a6a7566e8840f2b332edc3d2670e56ca26f7af"
+   },
+   "RAC1P": {
+    "http_status": 200,
+    "codes": 9,
+    "sha256": "4025e02f1c25c7492b47f7c81e829d1e2dcc5c74d8339b203b5b5cff479359a9"
+   },
+   "HISP": {
+    "http_status": 200,
+    "codes": 24,
+    "sha256": "879288c04403edd66f88cb4d7a606e0dbbd7489fe3fc78974954c1e73569dd1b"
+   },
+   "SEX": {
+    "http_status": 200,
+    "codes": 2,
+    "sha256": "d6676dc2624100e412b7e12044630b1cbecd40810b71f1e75d22be92b440eb37"
+   },
+   "RELP": {
+    "http_status": 200,
+    "codes": 18,
+    "sha256": "873e6b0da5122be8663208a72897860c601c3c271d4461d7344c3c2d9e217654"
+   },
+   "RELSHIPP": {
+    "http_status": 404
+   },
+   "COW": {
+    "http_status": 200,
+    "codes": 10,
+    "sha256": "5a5f537f455347fc3ffc615ad0925462adfee9de652e006cc47713f66d21c4c7"
+   },
+   "MAR": {
+    "http_status": 200,
+    "codes": 5,
+    "sha256": "2374c7c510a6c4d74be491ec3d587d834b2d5043983d06aa41dc7d6b95d63da2"
+   },
+   "SCHL": {
+    "http_status": 200,
+    "codes": 25,
+    "sha256": "a76795bf9e33603599892f13c2deef53fb45e9346676325577cfe77ddfcfefc8"
+   },
+   "PINCP": {
+    "http_status": 200,
+    "codes": 4,
+    "sha256": "237882f616e5f4b6e4597648e9a067bc203941a99325e6c3ec2b904abb154d3a"
+   },
+   "ADJINC": {
+    "http_status": 200,
+    "codes": 1,
+    "sha256": "13093bc13317f889aaf73289b018c6a63470519529e0abbc8485f63047d7a932"
+   },
+   "PWGTP": {
+    "http_status": 200,
+    "codes": 0,
+    "sha256": "7cc5f4eeedce5d571b1d75df054a8f39132235cd9518b06e3788b43ed5d91209"
+   }
+  },
+  "2018": {
+   "OCCP": {
+    "http_status": 200,
+    "codes": 531,
+    "sha256": "3421a3e96c51b0fe13772417612ee304bcc3615c0a4c7318ce9a01285c958932"
+   },
+   "POBP": {
+    "http_status": 200,
+    "codes": 224,
+    "sha256": "308c8b1ca5b93e4c9735ca0801a6a7566e8840f2b332edc3d2670e56ca26f7af"
+   },
+   "RAC1P": {
+    "http_status": 200,
+    "codes": 9,
+    "sha256": "4025e02f1c25c7492b47f7c81e829d1e2dcc5c74d8339b203b5b5cff479359a9"
+   },
+   "HISP": {
+    "http_status": 200,
+    "codes": 24,
+    "sha256": "879288c04403edd66f88cb4d7a606e0dbbd7489fe3fc78974954c1e73569dd1b"
+   },
+   "SEX": {
+    "http_status": 200,
+    "codes": 2,
+    "sha256": "d6676dc2624100e412b7e12044630b1cbecd40810b71f1e75d22be92b440eb37"
+   },
+   "RELP": {
+    "http_status": 200,
+    "codes": 18,
+    "sha256": "873e6b0da5122be8663208a72897860c601c3c271d4461d7344c3c2d9e217654"
+   },
+   "RELSHIPP": {
+    "http_status": 404
+   },
+   "COW": {
+    "http_status": 200,
+    "codes": 10,
+    "sha256": "5a5f537f455347fc3ffc615ad0925462adfee9de652e006cc47713f66d21c4c7"
+   },
+   "MAR": {
+    "http_status": 200,
+    "codes": 5,
+    "sha256": "2374c7c510a6c4d74be491ec3d587d834b2d5043983d06aa41dc7d6b95d63da2"
+   },
+   "SCHL": {
+    "http_status": 200,
+    "codes": 25,
+    "sha256": "a76795bf9e33603599892f13c2deef53fb45e9346676325577cfe77ddfcfefc8"
+   },
+   "PINCP": {
+    "http_status": 200,
+    "codes": 3,
+    "sha256": "f31475923a31de9924959ba386553bdf85b95fd59e8b4c5219c49989d3f44b2d"
+   },
+   "ADJINC": {
+    "http_status": 200,
+    "codes": 1,
+    "sha256": "de92d8ba6214e67d365899471e6c603f997aacc2a9a8c427c0bcde33ef84d23e"
+   },
+   "PWGTP": {
+    "http_status": 200,
+    "codes": 0,
+    "sha256": "7cc5f4eeedce5d571b1d75df054a8f39132235cd9518b06e3788b43ed5d91209"
+   }
+  },
+  "2019": {
+   "OCCP": {
+    "http_status": 200,
+    "codes": 531,
+    "sha256": "bbae40a71e3772b0e8339ad00f16127e29f51e7a2444a54e596d1a6974c7a724"
+   },
+   "POBP": {
+    "http_status": 200,
+    "codes": 224,
+    "sha256": "308c8b1ca5b93e4c9735ca0801a6a7566e8840f2b332edc3d2670e56ca26f7af"
+   },
+   "RAC1P": {
+    "http_status": 200,
+    "codes": 9,
+    "sha256": "4025e02f1c25c7492b47f7c81e829d1e2dcc5c74d8339b203b5b5cff479359a9"
+   },
+   "HISP": {
+    "http_status": 200,
+    "codes": 24,
+    "sha256": "879288c04403edd66f88cb4d7a606e0dbbd7489fe3fc78974954c1e73569dd1b"
+   },
+   "SEX": {
+    "http_status": 200,
+    "codes": 2,
+    "sha256": "d6676dc2624100e412b7e12044630b1cbecd40810b71f1e75d22be92b440eb37"
+   },
+   "RELP": {
+    "http_status": 404
+   },
+   "RELSHIPP": {
+    "http_status": 200,
+    "codes": 19,
+    "sha256": "93ccc79abe46e0cbe6a61cc66a1d553ca0b8da112025c38f69043f4fc61504dc"
+   },
+   "COW": {
+    "http_status": 200,
+    "codes": 10,
+    "sha256": "5a5f537f455347fc3ffc615ad0925462adfee9de652e006cc47713f66d21c4c7"
+   },
+   "MAR": {
+    "http_status": 200,
+    "codes": 5,
+    "sha256": "2374c7c510a6c4d74be491ec3d587d834b2d5043983d06aa41dc7d6b95d63da2"
+   },
+   "SCHL": {
+    "http_status": 200,
+    "codes": 25,
+    "sha256": "a76795bf9e33603599892f13c2deef53fb45e9346676325577cfe77ddfcfefc8"
+   },
+   "PINCP": {
+    "http_status": 200,
+    "codes": 3,
+    "sha256": "f31475923a31de9924959ba386553bdf85b95fd59e8b4c5219c49989d3f44b2d"
+   },
+   "ADJINC": {
+    "http_status": 200,
+    "codes": 1,
+    "sha256": "48fd83a731c77606a647d7ebcbf3f9424adac588127e93bdbb3d0860d6b12d5e"
+   },
+   "PWGTP": {
+    "http_status": 200,
+    "codes": 0,
+    "sha256": "7cc5f4eeedce5d571b1d75df054a8f39132235cd9518b06e3788b43ed5d91209"
+   }
+  },
+  "2021": {
+   "OCCP": {
+    "http_status": 200,
+    "codes": 531,
+    "sha256": "ff374f30c5013727ad43f11e4873091225aec4744b6689dd3bdeeddf9c99fe77"
+   },
+   "POBP": {
+    "http_status": 200,
+    "codes": 224,
+    "sha256": "5f446fbee72be3f5d07bec7e6f49429dcfc91295e91eb98b28acc9931ce96a20"
+   },
+   "RAC1P": {
+    "http_status": 200,
+    "codes": 9,
+    "sha256": "4025e02f1c25c7492b47f7c81e829d1e2dcc5c74d8339b203b5b5cff479359a9"
+   },
+   "HISP": {
+    "http_status": 200,
+    "codes": 24,
+    "sha256": "a9d2fc0541d7905bf51451f3eb02e941e4cb7aced9cfbda58afcd572f7572a40"
+   },
+   "SEX": {
+    "http_status": 200,
+    "codes": 2,
+    "sha256": "d6676dc2624100e412b7e12044630b1cbecd40810b71f1e75d22be92b440eb37"
+   },
+   "RELP": {
+    "http_status": 404
+   },
+   "RELSHIPP": {
+    "http_status": 200,
+    "codes": 19,
+    "sha256": "93ccc79abe46e0cbe6a61cc66a1d553ca0b8da112025c38f69043f4fc61504dc"
+   },
+   "COW": {
+    "http_status": 200,
+    "codes": 10,
+    "sha256": "5a5f537f455347fc3ffc615ad0925462adfee9de652e006cc47713f66d21c4c7"
+   },
+   "MAR": {
+    "http_status": 200,
+    "codes": 5,
+    "sha256": "2374c7c510a6c4d74be491ec3d587d834b2d5043983d06aa41dc7d6b95d63da2"
+   },
+   "SCHL": {
+    "http_status": 200,
+    "codes": 25,
+    "sha256": "a76795bf9e33603599892f13c2deef53fb45e9346676325577cfe77ddfcfefc8"
+   },
+   "PINCP": {
+    "http_status": 200,
+    "codes": 3,
+    "sha256": "f31475923a31de9924959ba386553bdf85b95fd59e8b4c5219c49989d3f44b2d"
+   },
+   "ADJINC": {
+    "http_status": 200,
+    "codes": 1,
+    "sha256": "d47b925ab23972fa638705a4066d8e476a361b5459ed65b2f8b74b4d2be5edfb"
+   },
+   "PWGTP": {
+    "http_status": 200,
+    "codes": 0,
+    "sha256": "7cc5f4eeedce5d571b1d75df054a8f39132235cd9518b06e3788b43ed5d91209"
+   }
+  },
+  "2022": {
+   "OCCP": {
+    "http_status": 200,
+    "codes": 531,
+    "sha256": "a56d6b039a273e30ee9a85c61240e32bea481603331dfa8df737005c9a8ffd06"
+   },
+   "POBP": {
+    "http_status": 200,
+    "codes": 223,
+    "sha256": "0fdbeabf93c970416f2268cfe6c99e615bccefca6ed7254fc2ef05101dc3fc4f"
+   },
+   "RAC1P": {
+    "http_status": 200,
+    "codes": 9,
+    "sha256": "4025e02f1c25c7492b47f7c81e829d1e2dcc5c74d8339b203b5b5cff479359a9"
+   },
+   "HISP": {
+    "http_status": 200,
+    "codes": 24,
+    "sha256": "9fc0668aadfde7311518940de75f12b083b4a57e8ea3ba85e5f7633fe5f29bc3"
+   },
+   "SEX": {
+    "http_status": 200,
+    "codes": 2,
+    "sha256": "d6676dc2624100e412b7e12044630b1cbecd40810b71f1e75d22be92b440eb37"
+   },
+   "RELP": {
+    "http_status": 404
+   },
+   "RELSHIPP": {
+    "http_status": 200,
+    "codes": 19,
+    "sha256": "93ccc79abe46e0cbe6a61cc66a1d553ca0b8da112025c38f69043f4fc61504dc"
+   },
+   "COW": {
+    "http_status": 200,
+    "codes": 10,
+    "sha256": "5a5f537f455347fc3ffc615ad0925462adfee9de652e006cc47713f66d21c4c7"
+   },
+   "MAR": {
+    "http_status": 200,
+    "codes": 5,
+    "sha256": "2374c7c510a6c4d74be491ec3d587d834b2d5043983d06aa41dc7d6b95d63da2"
+   },
+   "SCHL": {
+    "http_status": 200,
+    "codes": 25,
+    "sha256": "a76795bf9e33603599892f13c2deef53fb45e9346676325577cfe77ddfcfefc8"
+   },
+   "PINCP": {
+    "http_status": 200,
+    "codes": 3,
+    "sha256": "4007f0cd362c6ace1a13cb0a361eb29206f14303df516f5199d8f5cefcf15af5"
+   },
+   "ADJINC": {
+    "http_status": 200,
+    "codes": 1,
+    "sha256": "39e89ff0abded95e6bef6b0e0080674109bccca27e255f7eeab787493c7f482b"
+   },
+   "PWGTP": {
+    "http_status": 200,
+    "codes": 0,
+    "sha256": "7cc5f4eeedce5d571b1d75df054a8f39132235cd9518b06e3788b43ed5d91209"
+   }
+  },
+  "2023": {
+   "OCCP": {
+    "http_status": 200,
+    "codes": 531,
+    "sha256": "a56d6b039a273e30ee9a85c61240e32bea481603331dfa8df737005c9a8ffd06"
+   },
+   "POBP": {
+    "http_status": 200,
+    "codes": 223,
+    "sha256": "ac9c3431335bb576ed5bc8dbc0cb12e5cc661721fa8eab046211c7e46d77568d"
+   },
+   "RAC1P": {
+    "http_status": 200,
+    "codes": 9,
+    "sha256": "4025e02f1c25c7492b47f7c81e829d1e2dcc5c74d8339b203b5b5cff479359a9"
+   },
+   "HISP": {
+    "http_status": 200,
+    "codes": 24,
+    "sha256": "9fc0668aadfde7311518940de75f12b083b4a57e8ea3ba85e5f7633fe5f29bc3"
+   },
+   "SEX": {
+    "http_status": 200,
+    "codes": 2,
+    "sha256": "d6676dc2624100e412b7e12044630b1cbecd40810b71f1e75d22be92b440eb37"
+   },
+   "RELP": {
+    "http_status": 404
+   },
+   "RELSHIPP": {
+    "http_status": 200,
+    "codes": 19,
+    "sha256": "93ccc79abe46e0cbe6a61cc66a1d553ca0b8da112025c38f69043f4fc61504dc"
+   },
+   "COW": {
+    "http_status": 200,
+    "codes": 10,
+    "sha256": "5a5f537f455347fc3ffc615ad0925462adfee9de652e006cc47713f66d21c4c7"
+   },
+   "MAR": {
+    "http_status": 200,
+    "codes": 5,
+    "sha256": "2374c7c510a6c4d74be491ec3d587d834b2d5043983d06aa41dc7d6b95d63da2"
+   },
+   "SCHL": {
+    "http_status": 200,
+    "codes": 25,
+    "sha256": "a76795bf9e33603599892f13c2deef53fb45e9346676325577cfe77ddfcfefc8"
+   },
+   "PINCP": {
+    "http_status": 200,
+    "codes": 3,
+    "sha256": "0aa6dc27482526ed17b2e0155a85863a004bd52c02df95f4b7f439a6dc777d2c"
+   },
+   "ADJINC": {
+    "http_status": 200,
+    "codes": 1,
+    "sha256": "3649f6ccd2de9199fd88134822d340df4676b5af23c348d2fc339af3897d3d7d"
+   },
+   "PWGTP": {
+    "http_status": 200,
+    "codes": 0,
+    "sha256": "7cc5f4eeedce5d571b1d75df054a8f39132235cd9518b06e3788b43ed5d91209"
+   }
+  },
+  "2024": {
+   "OCCP": {
+    "http_status": 200,
+    "codes": 531,
+    "sha256": "a56d6b039a273e30ee9a85c61240e32bea481603331dfa8df737005c9a8ffd06"
+   },
+   "POBP": {
+    "http_status": 200,
+    "codes": 222,
+    "sha256": "079565e6273b57967587cc84c48b81daa1feb02c514a3313da08c1383ec7f58d"
+   },
+   "RAC1P": {
+    "http_status": 200,
+    "codes": 9,
+    "sha256": "4025e02f1c25c7492b47f7c81e829d1e2dcc5c74d8339b203b5b5cff479359a9"
+   },
+   "HISP": {
+    "http_status": 200,
+    "codes": 24,
+    "sha256": "9fc0668aadfde7311518940de75f12b083b4a57e8ea3ba85e5f7633fe5f29bc3"
+   },
+   "SEX": {
+    "http_status": 200,
+    "codes": 2,
+    "sha256": "d6676dc2624100e412b7e12044630b1cbecd40810b71f1e75d22be92b440eb37"
+   },
+   "RELP": {
+    "http_status": 404
+   },
+   "RELSHIPP": {
+    "http_status": 200,
+    "codes": 19,
+    "sha256": "8f0e7392b196399e54e81855affb53f614f7539f0b4b5ccf32fbc4fd8ddfdf33"
+   },
+   "COW": {
+    "http_status": 200,
+    "codes": 10,
+    "sha256": "5a5f537f455347fc3ffc615ad0925462adfee9de652e006cc47713f66d21c4c7"
+   },
+   "MAR": {
+    "http_status": 200,
+    "codes": 5,
+    "sha256": "2374c7c510a6c4d74be491ec3d587d834b2d5043983d06aa41dc7d6b95d63da2"
+   },
+   "SCHL": {
+    "http_status": 200,
+    "codes": 25,
+    "sha256": "a76795bf9e33603599892f13c2deef53fb45e9346676325577cfe77ddfcfefc8"
+   },
+   "PINCP": {
+    "http_status": 200,
+    "codes": 3,
+    "sha256": "0aa6dc27482526ed17b2e0155a85863a004bd52c02df95f4b7f439a6dc777d2c"
+   },
+   "ADJINC": {
+    "http_status": 200,
+    "codes": 1,
+    "sha256": "9bc427bc479688445bbfdd0bc0a0d0c787670d1455a986b54b1037466ee671cf"
+   },
+   "PWGTP": {
+    "http_status": 200,
+    "codes": 0,
+    "sha256": "7cc5f4eeedce5d571b1d75df054a8f39132235cd9518b06e3788b43ed5d91209"
+   }
+  }
+ },
+ "changes": [
+  {
+   "var": "OCCP",
+   "year": 2014,
+   "codes": 480
+  },
+  {
+   "var": "OCCP",
+   "year": 2015,
+   "codes": 480,
+   "added": 0,
+   "removed": 0,
+   "relabelled": 0,
+   "relabelled_ignoring_case": 0
+  },
+  {
+   "var": "OCCP",
+   "year": 2016,
+   "codes": 480,
+   "added": 0,
+   "removed": 0,
+   "relabelled": 0,
+   "relabelled_ignoring_case": 0
+  },
+  {
+   "var": "OCCP",
+   "year": 2017,
+   "codes": 480,
+   "added": 0,
+   "removed": 0,
+   "relabelled": 0,
+   "relabelled_ignoring_case": 0
+  },
+  {
+   "var": "OCCP",
+   "year": 2018,
+   "codes": 531,
+   "added": 151,
+   "removed": 100,
+   "relabelled": 378,
+   "relabelled_ignoring_case": 36
+  },
+  {
+   "var": "OCCP",
+   "year": 2019,
+   "codes": 531,
+   "added": 0,
+   "removed": 0,
+   "relabelled": 0,
+   "relabelled_ignoring_case": 0
+  },
+  {
+   "var": "OCCP",
+   "year": 2021,
+   "codes": 531,
+   "added": 1,
+   "removed": 1,
+   "relabelled": 2,
+   "relabelled_ignoring_case": 2
+  },
+  {
+   "var": "OCCP",
+   "year": 2022,
+   "codes": 531,
+   "added": 0,
+   "removed": 0,
+   "relabelled": 0,
+   "relabelled_ignoring_case": 0
+  },
+  {
+   "var": "OCCP",
+   "year": 2023,
+   "codes": 531,
+   "added": 0,
+   "removed": 0,
+   "relabelled": 0,
+   "relabelled_ignoring_case": 0
+  },
+  {
+   "var": "OCCP",
+   "year": 2024,
+   "codes": 531,
+   "added": 0,
+   "removed": 0,
+   "relabelled": 0,
+   "relabelled_ignoring_case": 0
+  },
+  {
+   "var": "RAC1P",
+   "year": 2014,
+   "codes": 9
+  },
+  {
+   "var": "RAC1P",
+   "year": 2015,
+   "codes": 9,
+   "added": 0,
+   "removed": 0,
+   "relabelled": 0,
+   "relabelled_ignoring_case": 0
+  },
+  {
+   "var": "RAC1P",
+   "year": 2016,
+   "codes": 9,
+   "added": 0,
+   "removed": 0,
+   "relabelled": 0,
+   "relabelled_ignoring_case": 0
+  },
+  {
+   "var": "RAC1P",
+   "year": 2017,
+   "codes": 9,
+   "added": 0,
+   "removed": 0,
+   "relabelled": 0,
+   "relabelled_ignoring_case": 0
+  },
+  {
+   "var": "RAC1P",
+   "year": 2018,
+   "codes": 9,
+   "added": 0,
+   "removed": 0,
+   "relabelled": 0,
+   "relabelled_ignoring_case": 0
+  },
+  {
+   "var": "RAC1P",
+   "year": 2019,
+   "codes": 9,
+   "added": 0,
+   "removed": 0,
+   "relabelled": 0,
+   "relabelled_ignoring_case": 0
+  },
+  {
+   "var": "RAC1P",
+   "year": 2021,
+   "codes": 9,
+   "added": 0,
+   "removed": 0,
+   "relabelled": 0,
+   "relabelled_ignoring_case": 0
+  },
+  {
+   "var": "RAC1P",
+   "year": 2022,
+   "codes": 9,
+   "added": 0,
+   "removed": 0,
+   "relabelled": 0,
+   "relabelled_ignoring_case": 0
+  },
+  {
+   "var": "RAC1P",
+   "year": 2023,
+   "codes": 9,
+   "added": 0,
+   "removed": 0,
+   "relabelled": 0,
+   "relabelled_ignoring_case": 0
+  },
+  {
+   "var": "RAC1P",
+   "year": 2024,
+   "codes": 9,
+   "added": 0,
+   "removed": 0,
+   "relabelled": 0,
+   "relabelled_ignoring_case": 0
+  },
+  {
+   "var": "HISP",
+   "year": 2014,
+   "codes": 24
+  },
+  {
+   "var": "HISP",
+   "year": 2015,
+   "codes": 24,
+   "added": 0,
+   "removed": 0,
+   "relabelled": 0,
+   "relabelled_ignoring_case": 0
+  },
+  {
+   "var": "HISP",
+   "year": 2016,
+   "codes": 24,
+   "added": 0,
+   "removed": 0,
+   "relabelled": 0,
+   "relabelled_ignoring_case": 0
+  },
+  {
+   "var": "HISP",
+   "year": 2017,
+   "codes": 24,
+   "added": 0,
+   "removed": 0,
+   "relabelled": 0,
+   "relabelled_ignoring_case": 0
+  },
+  {
+   "var": "HISP",
+   "year": 2018,
+   "codes": 24,
+   "added": 0,
+   "removed": 0,
+   "relabelled": 0,
+   "relabelled_ignoring_case": 0
+  },
+  {
+   "var": "HISP",
+   "year": 2019,
+   "codes": 24,
+   "added": 0,
+   "removed": 0,
+   "relabelled": 0,
+   "relabelled_ignoring_case": 0
+  },
+  {
+   "var": "HISP",
+   "year": 2021,
+   "codes": 24,
+   "added": 0,
+   "removed": 0,
+   "relabelled": 0,
+   "relabelled_ignoring_case": 0
+  },
+  {
+   "var": "HISP",
+   "year": 2022,
+   "codes": 24,
+   "added": 0,
+   "removed": 0,
+   "relabelled": 0,
+   "relabelled_ignoring_case": 0
+  },
+  {
+   "var": "HISP",
+   "year": 2023,
+   "codes": 24,
+   "added": 0,
+   "removed": 0,
+   "relabelled": 0,
+   "relabelled_ignoring_case": 0
+  },
+  {
+   "var": "HISP",
+   "year": 2024,
+   "codes": 24,
+   "added": 0,
+   "removed": 0,
+   "relabelled": 0,
+   "relabelled_ignoring_case": 0
+  },
+  {
+   "var": "RELP",
+   "year": 2014,
+   "codes": 18
+  },
+  {
+   "var": "RELP",
+   "year": 2015,
+   "codes": 18,
+   "added": 0,
+   "removed": 0,
+   "relabelled": 0,
+   "relabelled_ignoring_case": 0
+  },
+  {
+   "var": "RELP",
+   "year": 2016,
+   "codes": 18,
+   "added": 0,
+   "removed": 0,
+   "relabelled": 0,
+   "relabelled_ignoring_case": 0
+  },
+  {
+   "var": "RELP",
+   "year": 2017,
+   "codes": 18,
+   "added": 0,
+   "removed": 0,
+   "relabelled": 0,
+   "relabelled_ignoring_case": 0
+  },
+  {
+   "var": "RELP",
+   "year": 2018,
+   "codes": 18,
+   "added": 0,
+   "removed": 0,
+   "relabelled": 0,
+   "relabelled_ignoring_case": 0
+  },
+  {
+   "var": "RELP",
+   "year": 2019,
+   "codes": null
+  },
+  {
+   "var": "RELP",
+   "year": 2021,
+   "codes": null
+  },
+  {
+   "var": "RELP",
+   "year": 2022,
+   "codes": null
+  },
+  {
+   "var": "RELP",
+   "year": 2023,
+   "codes": null
+  },
+  {
+   "var": "RELP",
+   "year": 2024,
+   "codes": null
+  },
+  {
+   "var": "RELSHIPP",
+   "year": 2014,
+   "codes": null
+  },
+  {
+   "var": "RELSHIPP",
+   "year": 2015,
+   "codes": null
+  },
+  {
+   "var": "RELSHIPP",
+   "year": 2016,
+   "codes": null
+  },
+  {
+   "var": "RELSHIPP",
+   "year": 2017,
+   "codes": null
+  },
+  {
+   "var": "RELSHIPP",
+   "year": 2018,
+   "codes": null
+  },
+  {
+   "var": "RELSHIPP",
+   "year": 2019,
+   "codes": 19
+  },
+  {
+   "var": "RELSHIPP",
+   "year": 2021,
+   "codes": 19,
+   "added": 0,
+   "removed": 0,
+   "relabelled": 0,
+   "relabelled_ignoring_case": 0
+  },
+  {
+   "var": "RELSHIPP",
+   "year": 2022,
+   "codes": 19,
+   "added": 0,
+   "removed": 0,
+   "relabelled": 0,
+   "relabelled_ignoring_case": 0
+  },
+  {
+   "var": "RELSHIPP",
+   "year": 2023,
+   "codes": 19,
+   "added": 0,
+   "removed": 0,
+   "relabelled": 0,
+   "relabelled_ignoring_case": 0
+  },
+  {
+   "var": "RELSHIPP",
+   "year": 2024,
+   "codes": 19,
+   "added": 0,
+   "removed": 0,
+   "relabelled": 0,
+   "relabelled_ignoring_case": 0
+  }
+ ]
+}

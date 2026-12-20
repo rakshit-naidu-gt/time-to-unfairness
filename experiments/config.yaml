@@ -1,0 +1,306 @@
+time:
+  origin_year: 2014
+  index: elapsed_years  # t = year - 2014, so 2021 -> t=7 (2020 has no data but still counts)
+tau: 0.05
+epsilon: 0.01
+W: 20
+threshold: 0.5
+
+tuning:
+  n_configs: 25
+  holdout_frac: 0.2
+  metric: log_loss
+  select: freeze_best_config_hash
+  seeds: 5
+  untuned_seeds: 1
+
+outputs:
+  save_checkpoints: true
+  save_scores: true
+  scores_path: scores/{model}/{seed}/{dataset}_{year}.parquet
+  score_columns: [row_id, dataset, year, t, model, config_hash, seed, score, y]
+
+uncertainty:
+  bootstrap: within_year
+  n_boot: 1000
+  hr_ci: [fieller, bootstrap]
+  multiple_testing: bh
+  q: 0.05
+
+acs:
+  folktables_commit: ebace19d8065efc43589f0067bf183398eb156b9
+  states: [CA, TX, NY]
+  years: [2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024]
+  windows:
+    fit: [2014, 2019]
+    validate: [2021, 2024]
+    draft: [2014, 2022]
+  groups:
+    race: RAC1P != 1
+    sex: SEX == 2
+  weight: PWGTP
+  keep_columns: [RAC1P, SEX, HISP, PWGTP]
+  sampling:
+    train_val_n: 50000
+    val_frac: 0.2
+    test_n_per_year: 50000
+  known_breaks:
+    - {year: 2018, variable: OCCP, note: 2018 occupation code list replaces the 2010 list}
+    - {year: 2019, variable: RELP, note: RELP replaced by RELSHIPP; not used in our tasks}
+    - {year: 2021, variable: RAC1P, note: race question and coding changed from 2020; 2021 is our first post-change year}
+    - {year: 2023, variable: ST, note: ST renamed STATE with the same codes; not handled yet}
+
+datasets:
+  acs_income_compat:
+    source: acs
+    folktables_task: ACSIncome
+    change: RELP dropped
+    features:
+      numeric: [AGEP, WKHP]
+      ordinal: [SCHL]
+      categorical: [COW, MAR, OCCP, POBP]
+    harmonize: {OCCP: occp_major, POBP: pobp_region}
+    label: PINCP > 50000
+    filter: [AGEP > 16, PINCP > 100, WKHP > 0, PWGTP >= 1]
+
+  acs_employment_compat:
+    source: acs
+    folktables_task: ACSEmployment
+    change: RELP dropped
+    features:
+      numeric: [AGEP]
+      ordinal: [SCHL]
+      categorical: [MAR, DIS, ESP, CIT, MIG, MIL, ANC, NATIVITY, DEAR, DEYE, DREM]
+    harmonize: {}
+    label: ESR == 1
+    filter: []
+
+  acs_poverty_compat:
+    source: acs
+    folktables_task: ACSIncomePovertyRatio
+    change: RELP dropped
+    features:
+      numeric: [AGEP, WKHP]
+      ordinal: [SCHL]
+      categorical: [MAR, DIS, ESP, MIG, CIT, MIL, ANC, NATIVITY, DEAR, DEYE, DREM, GCL, ESR, OCCP]
+    harmonize: {OCCP: occp_major}
+    label: POVPIP < 250
+    filter: []
+
+  acs_coverage_compat:
+    source: acs
+    folktables_task: ACSPublicCoverage
+    change: none (ACSPublicCoverage has no RELP)
+    features:
+      numeric: [AGEP, PINCP]
+      ordinal: [SCHL]
+      categorical: [MAR, DIS, ESP, CIT, MIG, MIL, ANC, NATIVITY, DEAR, DEYE, DREM, ESR, ST, FER]
+    harmonize: {}
+    label: PUBCOV == 1
+    filter: [AGEP < 65, PINCP <= 30000]
+
+models:
+  legacy_mlp:
+    family: mlp
+    role: legacy
+    env: ttu-tabdl
+    impl: idea_t1_gate.extended_gate.train_model
+    preprocess: legacy_scaled_codes
+    tuned: false
+    seeds: 1
+    params:
+      hidden_sizes: [64, 32]
+      optimizer: adam
+      lr: 0.01
+      epochs: 30
+      batch_size: 256
+      loss: bce_with_logits
+      seed: 42
+
+  legacy_lr:
+    family: linear
+    role: legacy
+    env: ttu-tabdl
+    impl: core.models.LogisticRegressionWrapper
+    preprocess: legacy_scaled_codes
+    tuned: false
+    seeds: 1
+    params: {C: 1.0, max_iter: 1000}
+
+  legacy_gb:
+    family: gbdt
+    role: legacy
+    env: ttu-tabdl
+    impl: core.models.GradientBoostingWrapper
+    preprocess: legacy_scaled_codes
+    tuned: false
+    seeds: 1
+    params: {n_estimators: 100, max_depth: 3, learning_rate: 0.1, random_state: 42}
+
+  logreg:
+    family: linear
+    role: main
+    env: ttu-cpu
+    impl: sklearn.linear_model.LogisticRegression
+    preprocess: one_hot_scaled
+    tuned: true
+    params: {l1_ratio: 0.0, solver: lbfgs, max_iter: 5000}
+    search_space:
+      alpha: {type: loguniform, low: 1.0e-2, high: 1.0e+4}
+    space_source: alpha = 1/C, so this is C in [1e-4, 1e2]
+
+  catboost:
+    family: gbdt
+    role: main
+    env: ttu-cpu
+    impl: catboost.CatBoostClassifier
+    preprocess: native_categorical
+    tuned: true
+    params:
+      iterations: 10000
+      early_stopping_rounds: 300
+      loss_function: Logloss
+      eval_metric: Logloss
+      bootstrap_type: Bernoulli
+      boosting_type: Plain
+      border_count: 254
+    search_space:
+      learning_rate: {type: loguniform, low: 0.005, high: 0.1}
+      subsample: {type: uniform, low: 0.7, high: 1.0}
+      grow_policy: {type: choice, values: [SymmetricTree, Depthwise]}
+      depth: {type: int, low: 4, high: 8}
+      colsample_bylevel: {type: uniform, low: 0.85, high: 1.0}
+      l2_leaf_reg: {type: loguniform, low: 1.0e-4, high: 5.0}
+      leaf_estimation_iterations: {type: logint, low: 1, high: 21}
+      one_hot_max_size: {type: logint, low: 8, high: 101}
+      model_size_reg: {type: loguniform, low: 0.1, high: 1.5}
+      max_ctr_complexity: {type: int, low: 2, high: 5}
+    space_source: pytabkit 1.8.0 catboost_interfaces.py, hpo_space_name 'tabarena'
+
+  ebm:
+    family: gam
+    role: main
+    env: ttu-cpu
+    impl: interpret.glassbox.ExplainableBoostingClassifier
+    preprocess: native_categorical
+    tuned: true
+    params: {interactions: 0}
+    search_space:
+      learning_rate: {type: loguniform, low: 0.005, high: 0.05}
+      max_bins: {type: choice, values: [256, 512, 1024]}
+      min_samples_leaf: {type: logint, low: 2, high: 51}
+      smoothing_rounds: {type: choice, values: [0, 25, 75, 200]}
+      max_leaves: {type: choice, values: [2, 3]}
+    space_source: our proposal around interpret 0.7.8 defaults (lr 0.015, max_bins 1024, min_samples_leaf 4, smoothing_rounds 75, max_leaves 2)
+
+  realmlp:
+    family: mlp
+    role: main
+    env: ttu-tabdl
+    impl: pytabkit.RealMLP_TD_Classifier
+    preprocess: native_categorical
+    tuned: true
+    params: {use_ls: false, val_metric_name: cross_entropy}
+    search_space:
+      num_emb_type: {type: choice, values: [none, pbld, pl, plr]}
+      add_front_scale: {type: choice, values: [true, false], p: [0.6, 0.4]}
+      lr: {type: loguniform, low: 0.02, high: 0.3}
+      p_drop: {type: choice, values: [0.0, 0.15, 0.3], p: [0.3, 0.5, 0.2]}
+      wd: {type: choice, values: [0.0, 0.02]}
+      plr_sigma: {type: loguniform, low: 0.05, high: 0.5}
+      act: {type: choice, values: [relu, selu, mish]}
+      hidden_sizes: {type: choice, values: [[256, 256, 256], [64, 64, 64, 64, 64], [512]], p: [0.6, 0.2, 0.2]}
+    space_source: pytabkit 1.8.0 RealMLPParamSampler 'default' (nn_interfaces.py) without ls_eps, since use_ls is false
+
+  tabicl:
+    family: tfm
+    role: main
+    env: ttu-tabdl
+    impl: tabicl.TabICLClassifier
+    preprocess: native_categorical
+    tuned: false
+    seeds: 1
+    params:
+      checkpoint_version: tabicl-classifier-v2-20260212.ckpt
+      kv_cache: true
+      n_estimators: 8
+
+  lightgbm:
+    family: gbdt
+    role: appendix
+    env: ttu-cpu
+    impl: lightgbm.LGBMClassifier
+    preprocess: native_categorical
+    tuned: true
+    params: {n_estimators: 10000, early_stopping_round: 300, objective: binary, bagging_freq: 1}
+    search_space:
+      learning_rate: {type: loguniform, low: 0.005, high: 0.1}
+      feature_fraction: {type: uniform, low: 0.4, high: 1.0}
+      bagging_fraction: {type: uniform, low: 0.7, high: 1.0}
+      num_leaves: {type: logint, low: 2, high: 201}
+      min_data_in_leaf: {type: logint, low: 1, high: 65}
+      extra_trees: {type: choice, values: [false, true]}
+      min_data_per_group: {type: logint, low: 2, high: 101}
+      cat_l2: {type: loguniform, low: 0.005, high: 2.0}
+      cat_smooth: {type: loguniform, low: 0.001, high: 100.0}
+      max_cat_to_onehot: {type: logint, low: 8, high: 101}
+      lambda_l1: {type: loguniform, low: 1.0e-5, high: 1.0}
+      lambda_l2: {type: loguniform, low: 1.0e-5, high: 2.0}
+    space_source: pytabkit 1.8.0 lightgbm_interfaces.py, hpo_space_name 'tabarena'
+
+  xgboost:
+    family: gbdt
+    role: appendix
+    env: ttu-cpu
+    impl: xgboost.XGBClassifier
+    preprocess: native_categorical
+    tuned: true
+    params:
+      n_estimators: 10000
+      early_stopping_rounds: 300
+      tree_method: hist
+      enable_categorical: true
+      eval_metric: logloss
+    search_space:
+      learning_rate: {type: loguniform, low: 0.005, high: 0.1}
+      max_depth: {type: int, low: 4, high: 10}
+      min_child_weight: {type: loguniform, low: 1.0e-3, high: 5.0}
+      subsample: {type: uniform, low: 0.6, high: 1.0}
+      colsample_bylevel: {type: uniform, low: 0.6, high: 1.0}
+      colsample_bynode: {type: uniform, low: 0.6, high: 1.0}
+      reg_alpha: {type: loguniform, low: 1.0e-4, high: 5.0}
+      reg_lambda: {type: loguniform, low: 1.0e-4, high: 5.0}
+      grow_policy: {type: choice, values: [depthwise, lossguide]}
+      max_cat_to_onehot: {type: logint, low: 8, high: 101}
+      max_leaves: {type: logint, low: 8, high: 1025}
+    space_source: pytabkit 1.8.0 xgboost_interfaces.py, hpo_space_name 'tabarena' (eta written as learning_rate)
+
+  tabm:
+    family: mlp
+    role: appendix
+    env: ttu-tabdl
+    impl: pytabkit.TabM_D_Classifier
+    preprocess: native_categorical
+    tuned: true
+    params: {val_metric_name: cross_entropy}
+    search_space_ref: pytabkit 1.8.0 RandomParamsTabMAlgInterface, hpo_space_name 'default'
+    space_source: nested choices (weight_decay, dropout) are easier to sample with pytabkit's own sampler
+
+experiments:
+  legacy_repro:
+    datasets: [acs_income_compat, acs_coverage_compat]
+    models: [legacy_mlp, legacy_lr, legacy_gb]
+    windows: [draft]
+    estimators: [legacy_abs, levels]
+
+  acs_main_2day:
+    datasets: [acs_income_compat, acs_employment_compat, acs_poverty_compat, acs_coverage_compat]
+    models: [logreg, catboost, ebm, realmlp, tabicl]
+    windows: [fit, validate]
+    estimators: [levels, levels_break, empirical_crossing, legacy_abs]
+
+  acs_appendix_2day:
+    datasets: [acs_income_compat, acs_employment_compat, acs_poverty_compat, acs_coverage_compat]
+    models: [lightgbm, xgboost, tabm]
+    windows: [fit, validate]
+    estimators: [levels, levels_break, empirical_crossing, legacy_abs]
