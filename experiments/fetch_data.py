@@ -83,10 +83,10 @@ def load_tasks() -> dict[str, dict]:
 
 
 def task_columns(cfg: dict) -> set[str]:
-    """Every raw column a task needs: features, label, filter, groups and kept columns."""
-    exprs = [cfg["label"], *cfg["filter"], *cfg["groups"].values()]
+    """Every raw column a task needs: features, label, filter, groups and weight."""
+    exprs = [cfg["label"], *cfg["filter"]]
     cols = {c for group in cfg["features"].values() for c in group}
-    return cols | {e.split()[0] for e in exprs} | set(cfg["keep_columns"])
+    return cols | {e.split()[0] for e in exprs} | {"SEX", "RAC1P", "HISP", "PWGTP"}
 
 
 def read_pums(path: Path, columns: set[str]) -> tuple[pd.DataFrame, list[str], str]:

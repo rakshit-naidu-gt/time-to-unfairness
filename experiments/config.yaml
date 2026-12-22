@@ -1,54 +1,41 @@
-time:
-  origin_year: 2014
-  index: elapsed_years  # t = year - 2014, so 2021 -> t=7 (2020 has no data but still counts)
 tau: 0.05
-epsilon: 0.01
-W: 20
 threshold: 0.5
 
 tuning:
-  n_configs: 25
-  holdout_frac: 0.2
-  metric: log_loss
-  select: freeze_best_config_hash
-  seeds: 5
-  untuned_seeds: 1
+  n_configs: 25  # random configs, each scored by log-loss on the 2014 val rows
+  seed: 0
+  seeds: [0, 1, 2, 3, 4]
 
 outputs:
   save_checkpoints: true
-  save_scores: true
   scores_path: scores/{model}/{seed}/{dataset}_{year}.parquet
-  score_columns: [row_id, dataset, year, t, model, config_hash, seed, score, y]
+  score_columns: [row_id, dataset, year, t, model, seed, score, y, PWGTP, race, nh_white, SEX]
 
 uncertainty:
-  bootstrap: within_year
-  n_boot: 1000
-  hr_ci: [fieller, bootstrap]
-  multiple_testing: bh
-  q: 0.05
+  n_boot: 1000  # within-year bootstrap draws
+  seed: 0
+  alpha: 0.05
+  q: 0.05  # Benjamini-Hochberg level
 
 acs:
   folktables_commit: ebace19d8065efc43589f0067bf183398eb156b9
   states: [CA, TX, NY]
+  # t = year - 2014, so 2021 is t=7; 2020 has no standard 1-year file but still counts
   years: [2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024]
   windows:
     fit: [2014, 2019]
     validate: [2021, 2024]
     draft: [2014, 2022]
-  groups:
-    race: RAC1P != 1
-    sex: SEX == 2
-  weight: PWGTP
-  keep_columns: [RAC1P, SEX, HISP, PWGTP]
   sampling:
     train_val_n: 50000
     val_frac: 0.2
+    seed: 0
     test_n_per_year: 50000
   known_breaks:
     - {year: 2018, variable: OCCP, note: 2018 occupation code list replaces the 2010 list}
     - {year: 2019, variable: RELP, note: RELP replaced by RELSHIPP; not used in our tasks}
     - {year: 2021, variable: RAC1P, note: race question and coding changed from 2020; 2021 is our first post-change year}
-    - {year: 2023, variable: ST, note: ST renamed STATE with the same codes; not handled yet}
+    - {year: 2023, variable: ST, note: ST renamed STATE with the same codes; data.load renames it back}
 
 datasets:
   acs_income_compat:
@@ -59,7 +46,7 @@ datasets:
       numeric: [AGEP, WKHP]
       ordinal: [SCHL]
       categorical: [COW, MAR, OCCP, POBP]
-    harmonize: {OCCP: occp_major, POBP: pobp_region}
+    harmonize: {OCCP: occp_major}
     label: PINCP > 50000
     filter: [AGEP > 16, PINCP > 100, WKHP > 0, PWGTP >= 1]
 
@@ -100,42 +87,35 @@ datasets:
     filter: [AGEP < 65, PINCP <= 30000]
 
 models:
-  legacy_mlp:
+  classic_mlp:
     family: mlp
-    role: legacy
+    role: classic
     env: ttu-tabdl
     impl: idea_t1_gate.extended_gate.train_model
-    preprocess: legacy_scaled_codes
+    preprocess: classic_scaled_codes
     tuned: false
-    seeds: 1
-    params:
-      hidden_sizes: [64, 32]
-      optimizer: adam
-      lr: 0.01
-      epochs: 30
-      batch_size: 256
-      loss: bce_with_logits
-      seed: 42
+    seeds: [42]
+    params: {lr: 0.01, epochs: 30, batch_size: 256}
 
-  legacy_lr:
+  classic_lr:
     family: linear
-    role: legacy
+    role: classic
     env: ttu-tabdl
     impl: core.models.LogisticRegressionWrapper
-    preprocess: legacy_scaled_codes
+    preprocess: classic_scaled_codes
     tuned: false
-    seeds: 1
+    seeds: [42]
     params: {C: 1.0, max_iter: 1000}
 
-  legacy_gb:
+  classic_gb:
     family: gbdt
-    role: legacy
+    role: classic
     env: ttu-tabdl
     impl: core.models.GradientBoostingWrapper
-    preprocess: legacy_scaled_codes
+    preprocess: classic_scaled_codes
     tuned: false
-    seeds: 1
-    params: {n_estimators: 100, max_depth: 3, learning_rate: 0.1, random_state: 42}
+    seeds: [42]
+    params: {n_estimators: 100, max_depth: 3, learning_rate: 0.1}
 
   logreg:
     family: linear
@@ -164,6 +144,7 @@ models:
       bootstrap_type: Bernoulli
       boosting_type: Plain
       border_count: 254
+      allow_writing_files: false
     search_space:
       learning_rate: {type: loguniform, low: 0.005, high: 0.1}
       subsample: {type: uniform, low: 0.7, high: 1.0}
@@ -219,7 +200,7 @@ models:
     impl: tabicl.TabICLClassifier
     preprocess: native_categorical
     tuned: false
-    seeds: 1
+    seeds: [0]
     params:
       checkpoint_version: tabicl-classifier-v2-20260212.ckpt
       kv_cache: true
@@ -232,7 +213,12 @@ models:
     impl: lightgbm.LGBMClassifier
     preprocess: native_categorical
     tuned: true
-    params: {n_estimators: 10000, early_stopping_round: 300, objective: binary, bagging_freq: 1}
+    params:
+      n_estimators: 10000
+      early_stopping_round: 300
+      objective: binary
+      bagging_freq: 1
+      verbosity: -1
     search_space:
       learning_rate: {type: loguniform, low: 0.005, high: 0.1}
       feature_fraction: {type: uniform, low: 0.4, high: 1.0}
@@ -287,9 +273,9 @@ models:
     space_source: nested choices (weight_decay, dropout) are easier to sample with pytabkit's own sampler
 
 experiments:
-  legacy_repro:
+  classic_repro:
     datasets: [acs_income_compat, acs_coverage_compat]
-    models: [legacy_mlp, legacy_lr, legacy_gb]
+    models: [classic_mlp, classic_lr, classic_gb]
     windows: [draft]
     estimators: [legacy_abs, levels]
 
