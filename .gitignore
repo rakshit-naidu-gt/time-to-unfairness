@@ -12,6 +12,7 @@ __pycache__/
 .ruff_cache/
 *.egg-info/
 catboost_info/
+logs/
 .DS_Store
 
 .env
