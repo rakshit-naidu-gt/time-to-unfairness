@@ -1,0 +1,37 @@
+dataset,model,seed,pair,weighted,window,hr,fieller,excludes_1,boot_lo,boot_hi
+acs_coverage_compat,classic_gb,42,female_vs_male,False,draft,-0.2526391461766147,"[-inf, 0.369407] or [54.2761, inf]",True,-0.6960565186479466,0.12761062590840613
+acs_coverage_compat,classic_gb,42,female_vs_male,True,draft,-0.9886263841504613,"[-inf, -0.014049] or [6.12663, inf]",True,-4.746414330177152,-0.2098440209812908
+acs_coverage_compat,classic_gb,42,nonwhite_vs_white,False,draft,-0.8124200700810533,"[-7.19091, -0.0772082]",True,-1.183050473641512,-0.5247146713464007
+acs_coverage_compat,classic_gb,42,nonwhite_vs_white,True,draft,-1.4928902620195332,"[-inf, -0.449658] or [62.6718, inf]",True,-3.3772872401998786,-0.8223662465765224
+acs_coverage_compat,classic_gb,42,not_nhwhite_vs_nhwhite,False,draft,0.010120365971751706,"[-4.19241, 0.83408]",True,-0.36682568263770876,0.4219696188530814
+acs_coverage_compat,classic_gb,42,not_nhwhite_vs_nhwhite,True,draft,-0.7706829927160276,"[-inf, inf]",False,-inf,inf
+acs_coverage_compat,classic_lr,42,female_vs_male,False,draft,0.5959370215227509,"[0.205925, 0.809343]",True,0.39968081984949416,0.8304728815608272
+acs_coverage_compat,classic_lr,42,female_vs_male,True,draft,0.5141273318883495,"[0.0743389, 0.892702]",True,0.2483782034090613,0.8983468536673013
+acs_coverage_compat,classic_lr,42,nonwhite_vs_white,False,draft,0.37493972613890414,"[-0.161322, 0.658531]",True,0.19338461212272054,0.5814366642381108
+acs_coverage_compat,classic_lr,42,nonwhite_vs_white,True,draft,0.43583900346698773,"[-0.235323, 0.991254]",True,0.13203391723718308,0.7949176496084585
+acs_coverage_compat,classic_lr,42,not_nhwhite_vs_nhwhite,False,draft,0.9828870284516971,"[0.39383, 1.2764]",False,0.7150865012939137,1.4122791360545257
+acs_coverage_compat,classic_lr,42,not_nhwhite_vs_nhwhite,True,draft,1.6098073761367429,"[0.506206, 3.78836]",False,0.8797610488108413,4.266060149189719
+acs_coverage_compat,classic_mlp,42,female_vs_male,False,draft,-0.31990993617053487,"[-inf, 0.967072] or [4.01397, inf]",True,-1.7221329778960424,0.42934939208836187
+acs_coverage_compat,classic_mlp,42,female_vs_male,True,draft,-1.2315208348452304,"[-inf, 0.232598] or [5.93014, inf]",True,-7.131991704325757,0.23475905019172427
+acs_coverage_compat,classic_mlp,42,nonwhite_vs_white,False,draft,-1.2370467892115335,"[-inf, -0.42365] or [32.3206, inf]",True,-1.8168860813082797,-0.8488500669233583
+acs_coverage_compat,classic_mlp,42,nonwhite_vs_white,True,draft,-2.173901684716313,"[-inf, -0.765514] or [4.08434, inf]",True,-6.159661073904478,-1.18818367281958
+acs_coverage_compat,classic_mlp,42,not_nhwhite_vs_nhwhite,False,draft,-0.19676907423916667,"[-inf, 0.593007] or [4.0119, inf]",True,-1.0033426701893509,0.3664283326066347
+acs_coverage_compat,classic_mlp,42,not_nhwhite_vs_nhwhite,True,draft,0.1337983004463285,"[-inf, inf]",False,-inf,inf
+acs_income_compat,classic_gb,42,female_vs_male,False,draft,1.621388921706226,"[0.979448, 2.98473]",False,1.2700513239233189,2.1258126025339736
+acs_income_compat,classic_gb,42,female_vs_male,True,draft,1.2250892371649587,"[0.728741, 2.28775]",False,0.9243944452850357,1.6276298334571142
+acs_income_compat,classic_gb,42,nonwhite_vs_white,False,draft,0.21678491239067565,"[-0.0146387, 0.772022]",True,0.14499581178780588,0.28911577384607823
+acs_income_compat,classic_gb,42,nonwhite_vs_white,True,draft,0.1382701672952968,"[-0.00954171, 0.631014]",True,0.06198756470931798,0.21438763678168948
+acs_income_compat,classic_gb,42,not_nhwhite_vs_nhwhite,False,draft,1.4441135091977735,"[1.26082, 1.70016]",True,1.213366466203611,1.7890495107501305
+acs_income_compat,classic_gb,42,not_nhwhite_vs_nhwhite,True,draft,1.1461781343883657,"[0.861991, 1.47183]",False,0.9352934477475094,1.4609999906940625
+acs_income_compat,classic_lr,42,female_vs_male,False,draft,2.0630045647834883,"[1.10459, 4.90582]",True,1.4146897762995518,3.24792922280178
+acs_income_compat,classic_lr,42,female_vs_male,True,draft,1.5142257371700154,"[0.713028, 2.83276]",False,1.012364857822044,2.4892381112862103
+acs_income_compat,classic_lr,42,nonwhite_vs_white,False,draft,0.18616156998568592,"[-0.053232, 0.78096]",True,0.10327311052925865,0.2738959962526954
+acs_income_compat,classic_lr,42,nonwhite_vs_white,True,draft,0.1357573935184058,"[-0.0284702, 0.70609]",True,0.050921851080110554,0.22175183230160178
+acs_income_compat,classic_lr,42,not_nhwhite_vs_nhwhite,False,draft,1.60231498657558,"[1.37894, 1.92377]",True,1.2664361488393856,2.1632975714684712
+acs_income_compat,classic_lr,42,not_nhwhite_vs_nhwhite,True,draft,1.3178900824369593,"[1.06696, 1.67738]",True,0.994721725436043,1.906900550983706
+acs_income_compat,classic_mlp,42,female_vs_male,False,draft,1.4063162837591705,"[0.984399, 2.02178]",False,1.1444606612098132,1.7732248938787554
+acs_income_compat,classic_mlp,42,female_vs_male,True,draft,1.1156754391376658,"[0.800719, 1.62054]",False,0.8539230153263748,1.4434283848003748
+acs_income_compat,classic_mlp,42,nonwhite_vs_white,False,draft,0.23594216488973863,"[0.0301073, 0.706463]",True,0.1650780311693808,0.3092072017801691
+acs_income_compat,classic_mlp,42,nonwhite_vs_white,True,draft,0.1805293515373651,"[0.0242972, 0.627446]",True,0.10581068834291961,0.2557513164167511
+acs_income_compat,classic_mlp,42,not_nhwhite_vs_nhwhite,False,draft,1.351529026634504,"[1.18428, 1.56815]",True,1.138573807624517,1.6356948929854642
+acs_income_compat,classic_mlp,42,not_nhwhite_vs_nhwhite,True,draft,1.1489999799828692,"[0.848869, 1.47279]",False,0.9368251514302954,1.4487279689874246
